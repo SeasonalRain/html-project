@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 MBTI 性格测试问卷 ✨</title>
+    <style>
+        :root {
+            --bg: #faf4f6;
+            --card-bg: #fffdfe;
+            --pink1: #fce4ec;
+            --pink2: #f8d5e0;
+            --pink3: #f4c2d2;
+            --pink4: #f0b0c4;
+            --pink5: #e89db5;
+            --pink6: #e08aa3;
+            --pink7: #d47891;
+            --pink8: #c96580;
+            --rose: #d4687c;
+            --deep-rose: #b84d62;
+            --dark: #3d2c33;
+            --text: #4a3540;
+            --text-light: #6b5560;
+            --border: #f0cdd8;
+            --border-glow: #e8b4c2;
+            --shadow: 0 4px 20px rgba(180, 120, 140, 0.15);
+            --shadow-sm: 0 2px 8px rgba(180, 120, 140, 0.1);
+            --accent-yellow: #fff5e6;
+            --accent-lavender: #f6f0f8;
+            --accent-mint: #f0f7f4;
+            --black-accent: #2d1a22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #fdf2f6 0%, #f9e8ef 25%, #fef5f8 50%, #fceef3 75%, #fdf4f7 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -80px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(244, 194, 210, 0.35) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBg1 8s ease-in-out infinite;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50px;
+            left: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(240, 176, 196, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBg2 10s ease-in-out infinite;
+        }
+        @keyframes floatBg1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(-20px, 15px) scale(1.1);
+            }
+            66% {
+                transform: translate(10px, -10px) scale(0.95);
+            }
+        }
+        @keyframes floatBg2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(18px, -12px) scale(1.08);
+            }
+        }
+
+        /* 装饰浮动emoji */
+        .floating-decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 1.5rem;
+            opacity: 0.5;
+            animation: floatEmoji 12s ease-in-out infinite;
+        }
+        .floating-decor:nth-child(1) {
+            top: 8%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 1.8rem;
+        }
+        .floating-decor:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            animation-delay: -3s;
+            font-size: 1.4rem;
+        }
+        .floating-decor:nth-child(3) {
+            bottom: 12%;
+            left: 10%;
+            animation-delay: -6s;
+            font-size: 1.6rem;
+        }
+        .floating-decor:nth-child(4) {
+            bottom: 20%;
+            right: 6%;
+            animation-delay: -9s;
+            font-size: 1.3rem;
+        }
+        @keyframes floatEmoji {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-18px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(-22px) rotate(2deg);
+            }
+        }
+
+        /* 主容器 */
+        .main-container {
+            width: 100%;
+            max-width: 450px;
+            height: 500px;
+            background: #fffdfe;
+            border-radius: 24px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 40px rgba(160, 100, 120, 0.2), 0 0 0 4px #f8d5e0, 0 0 0 8px #fce4ec,
+                0 0 0 11px #fdf0f4;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .main-container:hover {
+            box-shadow: 0 12px 48px rgba(160, 100, 120, 0.28), 0 0 0 4px #f4c2d2, 0 0 0 8px #fce4ec,
+                0 0 0 11px #fef5f8;
+        }
+
+        /* 顶部装饰条 */
+        .top-ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f8d5e0, #f0b0c4, #e89db5, #f4c2d2, #f8d5e0);
+            z-index: 10;
+            border-radius: 24px 24px 0 0;
+            background-size: 200% 100%;
+            animation: ribbonShine 3s ease-in-out infinite;
+        }
+        @keyframes ribbonShine {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* 内容滚动区 */
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px 16px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #f0b0c4 transparent;
+        }
+        .content-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .content-scroll::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        .content-scroll::-webkit-scrollbar-thumb {
+            background: #f0b0c4;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        .content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #e08aa3;
+        }
+
+        /* ============ 标题界面 ============ */
+        .title-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        .title-icon-row {
+            font-size: 2.5rem;
+            margin-bottom: 6px;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        @keyframes iconBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .jelly-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #3d2c33;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            animation: jellyPop 2.5s ease-in-out infinite;
+            text-shadow: 0 2px 8px rgba(200, 130, 150, 0.3);
+            margin: 8px 0;
+            position: relative;
+            padding: 6px 20px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #fef0f4, #fce4ec, #fef0f4);
+            border: 2px dashed #f0b0c4;
+            transition: all 0.3s;
+        }
+        .jelly-title:hover {
+            border-color: #e08aa3;
+            box-shadow: 0 4px 16px rgba(200, 120, 150, 0.35);
+            animation-duration: 0.8s;
+        }
+        .jelly-title:active {
+            transform: scale(0.92);
+            animation-duration: 0.3s;
+        }
+        @keyframes jellyPop {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+            15% {
+                transform: scale(1.08, 0.92) rotate(-1deg);
+            }
+            30% {
+                transform: scale(0.94, 1.06) rotate(1deg);
+            }
+            45% {
+                transform: scale(1.05, 0.95) rotate(-0.5deg);
+            }
+            60% {
+                transform: scale(0.97, 1.03) rotate(0.5deg);
+            }
+            75% {
+                transform: scale(1.02, 0.98) rotate(0deg);
+            }
+        }
+        .title-subtitle {
+            font-size: 0.85rem;
+            color: #8b6b78;
+            margin: 6px 0 18px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        .title-kaomoji {
+            font-size: 0.9rem;
+            color: #c98090;
+            margin: 4px 0;
+            animation: kaomojiFloat 3s ease-in-out infinite;
+        }
+        @keyframes kaomojiFloat {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-6px);
+            }
+        }
+        .btn-start {
+            display: inline-block;
+            padding: 14px 44px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            background: linear-gradient(135deg, #e89db5, #d47891);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(200, 110, 140, 0.4);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(200, 110, 140, 0.5);
+            background: linear-gradient(135deg, #f0b0c4, #e08aa3);
+        }
+        .btn-start:active {
+            transform: scale(0.94);
+            box-shadow: 0 4px 12px rgba(200, 110, 140, 0.35);
+            transition: all 0.1s;
+        }
+        .btn-start::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-start:hover::after {
+            opacity: 1;
+        }
+
+        /* ============ 问卷界面 ============ */
+        .quiz-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 4px 12px;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .btn-back {
+            background: #fce4ec;
+            border: 2px solid #f0b0c4;
+            color: #6b3d4a;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn-back:hover {
+            background: #f8d5e0;
+            border-color: #e08aa3;
+            box-shadow: 0 3px 10px rgba(180, 100, 130, 0.2);
+        }
+        .progress-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .progress-text {
+            font-size: 0.7rem;
+            color: #8b6b78;
+            text-align: center;
+            margin-bottom: 4px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .progress-bar-outer {
+            height: 10px;
+            background: #fce4ec;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(180, 120, 140, 0.2);
+            border: 1px solid #f8d5e0;
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #f0b0c4, #e89db5, #d47891);
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background-size: 200% 100%;
+            animation: progressShine 2s ease-in-out infinite;
+        }
+        @keyframes progressShine {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        .quiz-emoji-decor {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        /* 问题列表 */
+        .questions-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            padding: 4px 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #f0b0c4 transparent;
+        }
+        .questions-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .questions-list::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 8px;
+        }
+        .questions-list::-webkit-scrollbar-thumb {
+            background: #f0b0c4;
+            border-radius: 8px;
+        }
+
+        /* 问题卡片 */
+        .question-card {
+            background: #fffdfe;
+            border-radius: 16px;
+            border: 2px solid #f8d5e0;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(180, 120, 140, 0.08);
+            flex-shrink: 0;
+            position: relative;
+        }
+        .question-card.active {
+            border-color: #e89db5;
+            box-shadow: 0 4px 20px rgba(200, 130, 155, 0.2);
+            animation: cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes cardGlow {
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(200, 130, 155, 0.2);
+            }
+            50% {
+                box-shadow: 0 6px 28px rgba(210, 140, 165, 0.35);
+            }
+        }
+        .question-card.completed {
+            border-color: #e0d5da;
+            background: #fefafb;
+            opacity: 0.85;
+        }
+        .question-card.completed .card-header {
+            background: #fdf5f7;
+        }
+        .question-card.locked {
+            opacity: 0.55;
+            border-color: #f5e8ec;
+            background: #fefcfd;
+            pointer-events: none;
+            filter: grayscale(15%);
+        }
+        .question-card .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            cursor: pointer;
+            user-select: none;
+            background: #fffdfe;
+            transition: all 0.3s;
+            position: relative;
+            border-bottom: 1px solid transparent;
+            min-height: 44px;
+        }
+        .question-card.active .card-header {
+            border-bottom: 1px solid #fce4ec;
+            background: #fef9fb;
+        }
+        .question-card .card-header:hover {
+            background: #fef7f9;
+        }
+        .card-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce4ec, #f8d5e0);
+            color: #6b3d4a;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 2px solid #f0b0c4;
+            transition: all 0.3s;
+        }
+        .question-card.active .card-number {
+            background: linear-gradient(135deg, #f0b0c4, #e89db5);
+            color: #fff;
+            border-color: #d47891;
+            box-shadow: 0 2px 8px rgba(200, 120, 150, 0.3);
+            animation: numPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes numPulse {
+            0%,
+            100% {
+                box-shadow: 0 2px 8px rgba(200, 120, 150, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 16px rgba(210, 130, 160, 0.5);
+            }
+        }
+        .question-card.completed .card-number {
+            background: #e0d5da;
+            border-color: #d5c5cc;
+            color: #fff;
+        }
+        .card-header-text {
+            flex: 1;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4a3540;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .card-toggle-icon {
+            font-size: 1rem;
+            color: #c98090;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+        }
+        .question-card.expanded .card-toggle-icon {
+            transform: rotate(180deg);
+        }
+        .card-status-emoji {
+            font-size: 1rem;
+            flex-shrink: 0;
+            animation: statusPop 0.5s ease-out;
+        }
+        @keyframes statusPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 卡片展开内容 */
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s;
+            padding: 0 14px;
+            background: #fffdfe;
+        }
+        .question-card.expanded .card-body {
+            max-height: 350px;
+            padding: 12px 14px;
+        }
+        .card-body-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 2px solid #f0cdd8;
+            background: #fffdfe;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4a3540;
+            transition: all 0.3s;
+            text-align: left;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+        .option-btn:hover {
+            border-color: #e89db5;
+            background: #fef7f9;
+            box-shadow: 0 3px 12px rgba(200, 130, 155, 0.18);
+            transform: translateX(2px);
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+            transition: all 0.1s;
+        }
+        .option-btn.selected {
+            border-color: #d47891 !important;
+            background: #fef2f5 !important;
+            box-shadow: 0 3px 14px rgba(200, 120, 150, 0.3) !important;
+            font-weight: 700;
+            animation: selectedPop 0.4s ease-out;
+        }
+        @keyframes selectedPop {
+            0% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fce4ec;
+            color: #6b3d4a;
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 2px solid #f0b0c4;
+            transition: all 0.3s;
+        }
+        .option-btn.selected .option-letter {
+            background: #d47891;
+            color: #fff;
+            border-color: #c96580;
+        }
+        .option-emoji {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .option-text {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        /* 下一题按钮 */
+        .btn-next-wrap {
+            text-align: center;
+            margin-top: 6px;
+            transition: all 0.4s;
+        }
+        .btn-next {
+            display: inline-block;
+            padding: 10px 28px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            background: linear-gradient(135deg, #e89db5, #c96580);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(200, 110, 140, 0.35);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: btnAppear 0.4s ease-out;
+        }
+        @keyframes btnAppear {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 110, 140, 0.5);
+            background: linear-gradient(135deg, #f0b0c4, #d47891);
+        }
+        .btn-next:active {
+            transform: scale(0.92);
+            transition: all 0.1s;
+        }
+
+        /* ============ 结果界面 ============ */
+        .result-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            padding: 20px;
+            gap: 10px;
+        }
+        .result-emoji-big {
+            font-size: 3.5rem;
+            animation: resultBounce 1s ease-out;
+        }
+        @keyframes resultBounce {
+            0% {
+                transform: scale(0) rotate(-20deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(5deg);
+                opacity: 1;
+            }
+            70% {
+                transform: scale(0.9) rotate(-3deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        .result-type {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #3d2c33;
+            background: linear-gradient(135deg, #fef0f4, #fce4ec);
+            padding: 8px 28px;
+            border-radius: 30px;
+            border: 3px dashed #f0b0c4;
+            animation: jellyPop 2s ease-in-out infinite;
+        }
+        .result-nickname {
+            font-size: 1rem;
+            color: #8b6b78;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .result-desc {
+            font-size: 0.78rem;
+            color: #6b5560;
+            line-height: 1.5;
+            max-width: 350px;
+            background: #fef9fb;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid #f8d5e0;
+        }
+        .result-detail-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #8b6b78;
+        }
+        .result-detail-tag {
+            background: #fce4ec;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid #f0b0c4;
+        }
+        .btn-restart {
+            display: inline-block;
+            padding: 12px 32px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            background: linear-gradient(135deg, #e89db5, #d47891);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(200, 110, 140, 0.4);
+            transition: all 0.35s;
+            margin-top: 4px;
+        }
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(200, 110, 140, 0.5);
+        }
+        .btn-restart:active {
+            transform: scale(0.93);
+        }
+
+        /* 隐藏 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .main-container {
+                max-width: 100%;
+                height: 92vh;
+                border-radius: 20px;
+                box-shadow: 0 6px 30px rgba(160, 100, 120, 0.18), 0 0 0 3px #f8d5e0, 0 0 0 6px #fce4ec,
+                    0 0 0 9px #fdf0f4;
+            }
+            .jelly-title {
+                font-size: 1.6rem;
+                padding: 5px 16px;
+            }
+            .btn-start {
+                padding: 12px 34px;
+                font-size: 1rem;
+            }
+            .card-header-text {
+                font-size: 0.75rem;
+            }
+            .option-btn {
+                padding: 10px 12px;
+                font-size: 0.78rem;
+            }
+            .result-type {
+                font-size: 1.7rem;
+                padding: 6px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 浮动装饰 -->
+    <div class="floating-decor">🦋</div>
+    <div class="floating-decor">💕</div>
+    <div class="floating-decor">✨</div>
+    <div class="floating-decor">🌸</div>
+
+    <!-- 主容器 -->
+    <div class="main-container" id="mainContainer">
+        <div class="top-ribbon"></div>
+        <div class="content-scroll" id="contentScroll">
+
+            <!-- ========== 标题界面 ========== -->
+            <div class="title-screen" id="titleScreen">
+                <div class="title-icon-row">🧸💭🌟</div>
+                <h1 class="jelly-title" id="jellyTitle" title="点击开启测试 ✨">MBTI 性格测试</h1>
+                <p class="title-subtitle">(◕‿◕✿) 探索你的性格密码</p>
+                <p class="title-kaomoji">✧(≖ ◡ ≖✿) ♡ (｡♥‿♥｡) ✧</p>
+                <button class="btn-start" id="btnStart" onclick="startQuiz()">
+                    💖 开始测试 ✨
+                </button>
+                <p style="font-size:0.65rem;color:#b895a2;margin-top:8px;">(づ｡◕‿‿◕｡)づ 点击标题也可以开始哦~</p>
+            </div>
+
+            <!-- ========== 问卷界面 ========== -->
+            <div class="quiz-screen hidden" id="quizScreen">
+                <div class="quiz-header">
+                    <button class="btn-back" onclick="goBackToTitle()" title="返回标题界面">← 返回 🏠</button>
+                    <div class="progress-wrap">
+                        <div class="progress-text" id="progressText">📝 第 1 / 50 题</div>
+                        <div class="progress-bar-outer">
+                            <div class="progress-bar-inner" id="progressBar" style="width: 2%;"></div>
+                        </div>
+                    </div>
+                    <span class="quiz-emoji-decor">💭</span>
+                </div>
+                <div class="questions-list" id="questionsList">
+                    <!-- 动态生成问题卡片 -->
+                </div>
+            </div>
+
+            <!-- ========== 结果界面 ========== -->
+            <div class="result-screen hidden" id="resultScreen">
+                <div class="result-emoji-big" id="resultEmoji">🎉</div>
+                <div class="result-type" id="resultType">INFJ</div>
+                <div class="result-nickname" id="resultNickname">(｡♥‿♥｡) 提倡者</div>
+                <div class="result-desc" id="resultDesc"></div>
+                <div class="result-detail-row" id="resultDetails"></div>
+                <button class="btn-restart" onclick="restartQuiz()">🔄 重新测试 (灬º‿º灬)♡</button>
+                <button class="btn-back" style="margin-top:4px;background:#fff;border:2px solid #f0b0c4;color:#6b3d4a;padding:8px 20px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.8rem;letter-spacing:1px;" onclick="goBackToTitle()">🏠 返回标题</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== MBTI 问题数据（50题） ====================
+            // 维度: EI=外向/内向, SN=感觉/直觉, TF=思考/情感, JP=判断/感知
+            const questionsData = [
+                // 1-5
+                { id: 1, dim: 'EI', q: '参加一场热闹的派对后，你通常感觉如何？', a: '精力充沛，还想继续社交 ✨',
+                    b: '精疲力竭，需要独处充电 🌙', emojiA: '🥳', emojiB: '😴' },
+                { id: 2, dim: 'SN', q: '阅读一本书时，你更关注什么？', a: '具体的细节和事实描写 📖', b: '整体的意境和隐藏的含义 🌌',
+                    emojiA: '🔍', emojiB: '🌠' },
+                { id: 3, dim: 'TF', q: '朋友向你倾诉烦恼时，你更倾向于？', a: '理性分析问题，给出解决建议 🧠', b: '先共情安慰，给予情感支持 💗',
+                    emojiA: '💡', emojiB: '🤗' },
+                { id: 4, dim: 'JP', q: '面对周末计划，你通常？', a: '提前安排好行程，按计划执行 📋', b: '随性出发，享受临时决定的乐趣 🎲',
+                    emojiA: '🗓️', emojiB: '🍃' },
+                { id: 5, dim: 'EI', q: '在咖啡厅独自待一下午，你的感受是？', a: '有些无聊，希望旁边有人聊天 ☕',
+                    b: '非常享受，这是完美的独处时光 🎶', emojiA: '👥', emojiB: '🧘' },
+
+                // 6-10
+                { id: 6, dim: 'SN', q: '学习新知识时，你更喜欢？', a: '通过实际操作和具体案例来学习 🔧', b: '先理解理论框架和抽象概念 📐',
+                    emojiA: '🛠️', emojiB: '🧩' },
+                { id: 7, dim: 'TF', q: '做重要决定时，你主要依据？', a: '逻辑分析和客观事实 📊', b: '内心感受和个人价值观 💖',
+                emojiA: '📈', emojiB: '💫' },
+                { id: 8, dim: 'JP', q: '你的书桌或工作区域通常是？', a: '整理得井井有条，每样东西都有固定位置 📚', b: '有些凌乱但你能快速找到需要的东西 🎨',
+                    emojiA: '✨', emojiB: '🌪️' },
+                { id: 9, dim: 'EI', q: '认识新朋友时，你通常？', a: '主动上前打招呼，轻松开启话题 💬', b: '等待对方先开口，慢慢熟悉 🐣',
+                emojiA: '🔥', emojiB: '🌿' },
+                { id: 10, dim: 'SN', q: '描述一朵花时，你更倾向于？', a: '描述它的颜色、形状、花瓣数量 🌸', b: '描述它给你的感觉和象征意义 🌷',
+                    emojiA: '📝', emojiB: '🎭' },
+
+                // 11-15
+                { id: 11, dim: 'TF', q: '团队讨论中发生争执，你会？', a: '客观分析各方观点，寻找最合理的方案 ⚖️', b: '关注每个人的情绪，努力调和氛围 🕊️',
+                    emojiA: '🏛️', emojiB: '🫂' },
+                { id: 12, dim: 'JP', q: '旅行时你更喜欢？', a: '制定详细的行程表，尽量按计划游览 🗺️', b: '只定大方向，随走随停自由探索 🧭',
+                    emojiA: '📅', emojiB: '🌍' },
+                { id: 13, dim: 'EI', q: '在人群中，你通常是？', a: '说话最多的那个，乐于分享想法 🎤', b: '安静倾听，偶尔发表见解 👂',
+                emojiA: '🦜', emojiB: '🦉' },
+                { id: 14, dim: 'SN', q: '看到"未来"这个词，你首先想到？', a: '具体的计划和可预见的目标 🎯', b: '无限的可能性和梦想的蓝图 🚀',
+                    emojiA: '🏗️', emojiB: '🌌' },
+                { id: 15, dim: 'TF', q: '评价一部电影时，你更看重？', a: '剧情逻辑是否严密、结构是否合理 🎬', b: '情感表达是否真挚、能否打动人心 😢',
+                    emojiA: '📋', emojiB: '💧' },
+
+                // 16-20
+                { id: 16, dim: 'JP', q: '截止日期临近时，你通常？', a: '早已提前完成，正在从容检查 ✅', b: '在最后关头冲刺，压力下效率更高 ⚡',
+                    emojiA: '🐢', emojiB: '🐇' },
+                { id: 17, dim: 'EI', q: '周末你最理想的放松方式是？', a: '约上好友一起逛街聚餐 🛍️', b: '一个人在家看书看电影 🏡', emojiA: '🎉',
+                    emojiB: '🛋️' },
+                { id: 18, dim: 'SN', q: '解决数学题时，你更相信？', a: '经过验证的公式和标准解法 🔢', b: '自己的直觉和独特的解题思路 💭',
+                    emojiA: '📐', emojiB: '🔮' },
+                { id: 19, dim: 'TF', q: '朋友穿了一件不太合适的衣服，你会？', a: '委婉地指出，给建设性意见 👗', b: '怕伤害对方感情，选择赞美 💝',
+                    emojiA: '🪞', emojiB: '🌸' },
+                { id: 20, dim: 'JP', q: '购物时你通常？', a: '列好清单，直奔目标商品 🛒', b: '随意逛，看到喜欢的就买 🛍️', emojiA: '📝',
+                    emojiB: '🎀' },
+
+                // 21-25
+                { id: 21, dim: 'EI', q: '接听一个陌生来电时，你感觉？', a: '自然接起，好奇是谁打来的 📞', b: '犹豫片刻，希望对方先挂断 📱',
+                    emojiA: '😊', emojiB: '😰' },
+                { id: 22, dim: 'SN', q: '你更欣赏哪种类型的老师？', a: '讲解清晰、注重实际应用的老师 🏫', b: '富有想象力、启发思考的老师 🎓',
+                    emojiA: '📏', emojiB: '💡' },
+                { id: 23, dim: 'TF', q: '面对一个需要帮助的陌生人，你？', a: '评估情况后决定是否伸出援手 🤔', b: '本能地想要上前帮忙 🫶',
+                    emojiA: '🧐', emojiB: '💞' },
+                { id: 24, dim: 'JP', q: '你的日常作息更接近？', a: '每天固定时间起床睡觉，规律有序 ⏰', b: '根据当天情况灵活调整，随性而为 🌙',
+                    emojiA: '☀️', emojiB: '🌛' },
+                { id: 25, dim: 'EI', q: '在社交网络上你更倾向于？', a: '频繁更新动态，乐于分享生活 📸', b: '默默浏览，很少发布个人内容 🤫',
+                    emojiA: '📲', emojiB: '👀' },
+
+                // 26-30
+                { id: 26, dim: 'SN', q: '听到"苹果"这个词，你脑海中浮现？', a: '一个红彤彤的圆形水果 🍎', b: '与苹果相关的回忆或品牌联想 💭',
+                    emojiA: '🍎', emojiB: '🌈' },
+                { id: 27, dim: 'TF', q: '同事因失误被批评，你会？', a: '分析失误原因，帮助改进流程 📋', b: '先安慰同事情绪，给予鼓励 🤝',
+                emojiA: '🔧', emojiB: '🫂' },
+                { id: 28, dim: 'JP', q: '面对多个任务时，你？', a: '按优先级排序，逐一完成 📑', b: '同时推进多个任务，灵活切换 🔄',
+                emojiA: '📊', emojiB: '🎪' },
+                { id: 29, dim: 'EI', q: '独自用餐时你通常？', a: '找个伴一起，边吃边聊 🍽️', b: '享受独自用餐的宁静 🍜', emojiA: '🥂',
+                    emojiB: '🍵' },
+                { id: 30, dim: 'SN', q: '你更相信哪种信息？', a: '亲身经历过的事实和数据 📊', b: '直觉感受到的趋势和预感 🔮', emojiA: '📉',
+                    emojiB: '🌊' },
+
+                // 31-35
+                { id: 31, dim: 'TF', q: '规则与情感冲突时，你通常？', a: '坚持原则，规则就是规则 📏', b: '酌情处理，特殊情况特殊对待 🤲',
+                    emojiA: '⚖️', emojiB: '💗' },
+                { id: 32, dim: 'JP', q: '对于生活中的变化，你？', a: '更喜欢稳定和可预测的生活 🏠', b: '享受变化带来的新鲜感 🎢', emojiA: '🏡',
+                    emojiB: '🎠' },
+                { id: 33, dim: 'EI', q: '会议上被突然点名发言，你？', a: '从容应对，享受即兴表达的乐趣 🎙️', b: '心跳加速，希望提前有所准备 📝',
+                    emojiA: '🔥', emojiB: '💦' },
+                { id: 34, dim: 'SN', q: '布置房间时你更注重？', a: '实用性和功能性，每件家具都要好用 🛏️', b: '整体氛围和美感，追求独特的风格 🖼️',
+                    emojiA: '🔨', emojiB: '🎨' },
+                { id: 35, dim: 'TF', q: '朋友向你借钱，你首先考虑？', a: '对方的还款能力和具体用途 💰', b: '对方与你的关系和信任程度 🤝',
+                    emojiA: '🧮', emojiB: '💕' },
+
+                // 36-40
+                { id: 36, dim: 'JP', q: '收到新任务时，你倾向于？', a: '立即开始规划，尽早完成 🏃', b: '先放松一下，在截止前完成就好 🧘',
+                emojiA: '⚡', emojiB: '🌊' },
+                { id: 37, dim: 'EI', q: '你喜欢的工作环境是？', a: '开放式办公室，方便随时交流 🏢', b: '安静的独立空间，减少干扰 🏠',
+                emojiA: '💼', emojiB: '🏡' },
+                { id: 38, dim: 'SN', q: '看一幅抽象画时，你？', a: '观察画中的色彩和线条构成 🎨', b: '感受画作传递的情绪和意境 🖌️', emojiA: '👁️',
+                    emojiB: '💭' },
+                { id: 39, dim: 'TF', q: '小组合作中有人偷懒，你会？', a: '直接指出问题，要求公平分工 📢', b: '私下委婉沟通，避免冲突 🤫',
+                emojiA: '📣', emojiB: '🕊️' },
+                { id: 40, dim: 'JP', q: '你的衣柜通常是？', a: '分类整理，按颜色或季节排列 👔', b: '随手放置，能找到就行 👕', emojiA: '🌈',
+                    emojiB: '🌀' },
+
+                // 41-45
+                { id: 41, dim: 'EI', q: '长途旅行中，你更喜欢？', a: '和旅伴聊天玩游戏打发时间 🎲', b: '戴上耳机沉浸在自己的世界 🎧', emojiA: '🎮',
+                    emojiB: '🎵' },
+                { id: 42, dim: 'SN', q: '面对一个新概念，你首先？', a: '寻找它在现实中的应用场景 🔍', b: '思考它的理论意义和可能性 🌟',
+                emojiA: '🔬', emojiB: '🧠' },
+                { id: 43, dim: 'TF', q: '有人公开批评你的观点，你？', a: '冷静分析对方论点是否合理 🧐', b: '感到受伤，需要时间消化情绪 😔',
+                    emojiA: '🛡️', emojiB: '💔' },
+                { id: 44, dim: 'JP', q: '对于待办清单，你？', a: '喜欢列出详细清单并逐一勾选 ✅', b: '不太列清单，心里大致有数就好 🧠',
+                emojiA: '📋', emojiB: '💭' },
+                { id: 45, dim: 'EI', q: '参加一个兴趣小组，你？', a: '迅速融入，积极发言互动 🎉', b: '先观察一段时间，慢慢找到节奏 🌱',
+                emojiA: '🦋', emojiB: '🐌' },
+
+                // 46-50
+                { id: 46, dim: 'SN', q: '回忆童年时，你记得更多的是？', a: '具体的事件和当时的场景 📸', b: '当时的感受和整体的氛围 🌅', emojiA: '📷',
+                    emojiB: '🎞️' },
+                { id: 47, dim: 'TF', q: '选择伴侣时，你更看重？', a: '三观契合、能力匹配等理性因素 💍', b: '心动的感觉和相处的默契 💘',
+                emojiA: '📊', emojiB: '💖' },
+                { id: 48, dim: 'JP', q: '计划被打乱时，你？', a: '感到烦躁，尽快重新制定计划 😤', b: '顺其自然，随机应变 🤗', emojiA: '😣',
+                    emojiB: '😌' },
+                { id: 49, dim: 'EI', q: '你更享受哪种交流方式？', a: '面对面交谈，感受对方的情绪 🤝', b: '文字交流，有更多思考时间 ✍️',
+                emojiA: '🗣️', emojiB: '💌' },
+                { id: 50, dim: 'TF', q: '面对道德困境时，你更依赖？', a: '普遍适用的道德准则和逻辑 🏛️', b: '具体情境下的同理心和感受 🌸',
+                    emojiA: '📜', emojiB: '🌺' },
+            ];
+
+            // 验证问题数量
+            if (questionsData.length !== 50) {
+                console.error('问题数量不足50条！当前数量：' + questionsData.length);
+            }
+
+            // ==================== 全局状态 ====================
+            const TOTAL_QUESTIONS = questionsData.length;
+            let currentQuestionIndex = 0; // 当前活跃题目的索引(0-based)
+            let answers = {}; // { questionId: 'A'|'B' }
+            let quizStarted = false;
+
+            // ==================== DOM元素 ====================
+            const titleScreen = document.getElementById('titleScreen');
+            const quizScreen = document.getElementById('quizScreen');
+            const resultScreen = document.getElementById('resultScreen');
+            const questionsList = document.getElementById('questionsList');
+            const progressText = document.getElementById('progressText');
+            const progressBar = document.getElementById('progressBar');
+            const contentScroll = document.getElementById('contentScroll');
+            const jellyTitle = document.getElementById('jellyTitle');
+            const mainContainer = document.getElementById('mainContainer');
+
+            // ==================== 渲染问题列表 ====================
+            function renderAllQuestions() {
+                questionsList.innerHTML = '';
+                questionsData.forEach((q, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'question-card';
+                    card.setAttribute('data-index', index);
+                    card.setAttribute('data-id', q.id);
+                    card.id = 'qCard-' + q.id;
+
+                    // 初始状态：第一题active，其余locked
+                    if (index === 0) {
+                        card.classList.add('active', 'expanded');
+                    } else {
+                        card.classList.add('locked');
+                    }
+
+                    card.innerHTML = `
+                        <div class="card-header" onclick="toggleQuestion(${q.id})">
+                            <span class="card-number">${q.id}</span>
+                            <span class="card-header-text">${q.q}</span>
+                            <span class="card-status-emoji" id="statusEmoji-${q.id}" style="display:none;"></span>
+                            <span class="card-toggle-icon">▼</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body-inner">
+                                <button class="option-btn" id="optA-${q.id}" onclick="selectAnswer(${q.id}, 'A')">
+                                    <span class="option-letter">A</span>
+                                    <span class="option-emoji">${q.emojiA}</span>
+                                    <span class="option-text">${q.a}</span>
+                                </button>
+                                <button class="option-btn" id="optB-${q.id}" onclick="selectAnswer(${q.id}, 'B')">
+                                    <span class="option-letter">B</span>
+                                    <span class="option-emoji">${q.emojiB}</span>
+                                    <span class="option-text">${q.b}</span>
+                                </button>
+                                <div class="btn-next-wrap" id="nextWrap-${q.id}" style="display:none;">
+                                    <button class="btn-next" onclick="goToNextQuestion(${q.id})">
+                                        下一题 → ✨
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    questionsList.appendChild(card);
+                });
+            }
+
+            // ==================== 折叠/展开问题 ====================
+            window.toggleQuestion = function(qId) {
+                const card = document.getElementById('qCard-' + qId);
+                if (!card) return;
+
+                // 锁定的题目不能展开
+                if (card.classList.contains('locked')) {
+                    // 轻抖提示
+                    card.style.animation = 'none';
+                    card.offsetHeight;
+                    card.style.animation = 'shake 0.5s ease';
+                    setTimeout(() => { card.style.animation = ''; }, 500);
+                    return;
+                }
+
+                // 切换展开
+                if (card.classList.contains('expanded')) {
+                    card.classList.remove('expanded');
+                } else {
+                    card.classList.add('expanded');
+                    // 滚动到该卡片
+                    setTimeout(() => {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                }
+            };
+
+            // 添加抖动动画
+            const shakeStyle = document.createElement('style');
+            shakeStyle.textContent = `
+                @keyframes shake {
+                    0%,100% { transform: translateX(0); }
+                    20% { transform: translateX(-6px); }
+                    40% { transform: translateX(6px); }
+                    60% { transform: translateX(-4px); }
+                    80% { transform: translateX(4px); }
+                }
+            `;
+            document.head.appendChild(shakeStyle);
+
+            // ==================== 选择答案 ====================
+            window.selectAnswer = function(qId, choice) {
+                const card = document.getElementById('qCard-' + qId);
+                if (!card || card.classList.contains('locked')) return;
+                if (!card.classList.contains('expanded')) return; // 必须展开才能选
+
+                // 清除同一题之前的选中状态
+                const optA = document.getElementById('optA-' + qId);
+                const optB = document.getElementById('optB-' + qId);
+                optA.classList.remove('selected');
+                optB.classList.remove('selected');
+
+                // 设置选中
+                if (choice === 'A') optA.classList.add('selected');
+                else optB.classList.add('selected');
+
+                // 保存答案
+                answers[qId] = choice;
+
+                // 显示下一题按钮
+                const nextWrap = document.getElementById('nextWrap-' + qId);
+                if (nextWrap) {
+                    nextWrap.style.display = 'block';
+                }
+
+                // 更新状态emoji
+                const statusEmoji = document.getElementById('statusEmoji-' + qId);
+                if (statusEmoji) {
+                    statusEmoji.style.display = 'inline';
+                    statusEmoji.textContent = '✅';
+                    statusEmoji.classList.remove('statusPop');
+                    void statusEmoji.offsetWidth;
+                    statusEmoji.classList.add('statusPop');
+                }
+            };
+
+            // ==================== 下一题 ====================
+            window.goToNextQuestion = function(qId) {
+                const currentQ = questionsData.find(q => q.id === qId);
+                if (!currentQ) return;
+                const currentIdx = questionsData.findIndex(q => q.id === qId);
+
+                // 确保已选择答案
+                if (!answers[qId]) {
+                    // 轻抖提示当前卡片
+                    const card = document.getElementById('qCard-' + qId);
+                    if (card) {
+                        card.style.animation = 'none';
+                        card.offsetHeight;
+                        card.style.animation = 'shake 0.5s ease';
+                        setTimeout(() => { card.style.animation = ''; }, 500);
+                    }
+                    return;
+                }
+
+                // 标记当前为完成
+                const currentCard = document.getElementById('qCard-' + qId);
+                if (currentCard) {
+                    currentCard.classList.remove('active', 'expanded');
+                    currentCard.classList.add('completed');
+                    // 隐藏下一题按钮
+                    const nextWrap = document.getElementById('nextWrap-' + qId);
+                    if (nextWrap) nextWrap.style.display = 'none';
+                }
+
+                // 判断是否有下一题
+                const nextIdx = currentIdx + 1;
+                if (nextIdx >= TOTAL_QUESTIONS) {
+                    // 所有题目完成，显示结果
+                    showResults();
+                    return;
+                }
+
+                // 激活下一题
+                const nextQ = questionsData[nextIdx];
+                const nextCard = document.getElementById('qCard-' + nextQ.id);
+                if (nextCard) {
+                    nextCard.classList.remove('locked');
+                    nextCard.classList.add('active', 'expanded');
+                    // 滚动到下一题
+                    setTimeout(() => {
+                        nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 150);
+                }
+
+                // 更新当前索引
+                currentQuestionIndex = nextIdx;
+                updateProgress();
+            };
+
+            // ==================== 更新进度条 ====================
+            function updateProgress() {
+                const answeredCount = Object.keys(answers).length;
+                const displayNum = Math.min(answeredCount + 1, TOTAL_QUESTIONS);
+                progressText.textContent = `📝 第 ${displayNum} / ${TOTAL_QUESTIONS} 题`;
+                const pct = Math.round((answeredCount / TOTAL_QUESTIONS) * 100);
+                progressBar.style.width = Math.max(2, pct) + '%';
+            }
+
+            // ==================== 开始问卷 ====================
+            window.startQuiz = function() {
+                quizStarted = true;
+                currentQuestionIndex = 0;
+                answers = {};
+                titleScreen.classList.add('hidden');
+                resultScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                renderAllQuestions();
+                updateProgress();
+                // 滚动到顶部
+                contentScroll.scrollTop = 0;
+                // 展开第一题
+                const firstCard = document.getElementById('qCard-1');
+                if (firstCard) {
+                    firstCard.classList.add('active', 'expanded');
+                    firstCard.classList.remove('locked');
+                }
+            };
+
+            // 点击果冻标题也可以开始
+            jellyTitle.addEventListener('click', function() {
+                if (!quizStarted || resultScreen.classList.contains('hidden') === false && quizScreen
+                    .classList.contains('hidden')) {
+                    // 还没开始或在结果页，点击开始/重新开始
+                }
+                if (!quizStarted) {
+                    startQuiz();
+                } else if (!resultScreen.classList.contains('hidden')) {
+                    restartQuiz();
+                }
+            });
+
+            // ==================== 返回标题 ====================
+            window.goBackToTitle = function() {
+                if (Object.keys(answers).length > 0 && !resultScreen.classList.contains('hidden') === false) {
+                    // 在问卷中，确认是否返回
+                    if (Object.keys(answers).length > 0 && Object.keys(answers).length < TOTAL_QUESTIONS) {
+                        if (!confirm('(｡•́︿•̀｡) 你还有未完成的题目，确定要返回标题吗？\n你的回答将会丢失~')) {
+                            return;
+                        }
+                    }
+                }
+                quizStarted = false;
+                currentQuestionIndex = 0;
+                answers = {};
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.add('hidden');
+                titleScreen.classList.remove('hidden');
+                contentScroll.scrollTop = 0;
+            };
+
+            // ==================== 重新测试 ====================
+            window.restartQuiz = function() {
+                currentQuestionIndex = 0;
+                answers = {};
+                resultScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                titleScreen.classList.add('hidden');
+                renderAllQuestions();
+                updateProgress();
+                contentScroll.scrollTop = 0;
+                const firstCard = document.getElementById('qCard-1');
+                if (firstCard) {
+                    firstCard.classList.add('active', 'expanded');
+                    firstCard.classList.remove('locked');
+                }
+                quizStarted = true;
+            };
+
+            // ==================== 显示结果 ====================
+            function showResults() {
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                contentScroll.scrollTop = 0;
+
+                // 计算各维度得分
+                let ei_E = 0,
+                    ei_I = 0;
+                let sn_S = 0,
+                    sn_N = 0;
+                let tf_T = 0,
+                    tf_F = 0;
+                let jp_J = 0,
+                    jp_P = 0;
+
+                questionsData.forEach(q => {
+                    const ans = answers[q.id];
+                    if (!ans) return;
+                    if (q.dim === 'EI') {
+                        if (ans === 'A') ei_E++;
+                        else ei_I++;
+                    } else if (q.dim === 'SN') {
+                        if (ans === 'A') sn_S++;
+                        else sn_N++;
+                    } else if (q.dim === 'TF') {
+                        if (ans === 'A') tf_T++;
+                        else tf_F++;
+                    } else if (q.dim === 'JP') {
+                        if (ans === 'A') jp_J++;
+                        else jp_P++;
+                    }
+                });
+
+                const typeE_I = ei_E >= ei_I ? 'E' : 'I';
+                const typeS_N = sn_S >= sn_N ? 'S' : 'N';
+                const typeT_F = tf_T >= tf_F ? 'T' : 'F';
+                const typeJ_P = jp_J >= jp_P ? 'J' : 'P';
+                const mbtiType = typeE_I + typeS_N + typeT_F + typeJ_P;
+
+                // MBTI类型描述
+                const typeDescriptions = {
+                    'INTJ': { nickname: '建筑师 (｡•̀ᴗ-)✧', desc: '你是一位富有战略思维的思想家，喜欢独立规划和深度思考。你追求知识与效率，对世界有独特的洞察力。', emoji: '🏰' },
+                    'INTP': { nickname: '逻辑学家 (◕ᴗ◕✿)', desc: '你拥有强烈的好奇心和创造力，享受探索抽象概念和复杂理论。你对知识有无尽的渴望。', emoji: '🔬' },
+                    'ENTJ': { nickname: '指挥官 ✧(≖◡≖✿)', desc: '你天生具有领导气质，果断、目标明确且充满自信。你善于组织资源并激励他人一起达成目标。', emoji: '👑' },
+                    'ENTP': { nickname: '辩论家 (灬º‿º灬)♡', desc: '你思维敏捷、机智幽默，喜欢挑战传统观念。你享受智力上的交锋和探索新可能性。', emoji: '⚡' },
+                    'INFJ': { nickname: '提倡者 (｡♥‿♥｡)', desc: '你敏感而富有洞察力，拥有坚定的理想和价值观。你温柔地影响世界，追求意义和深度连接。', emoji: '🌟' },
+                    'INFP': { nickname: '调停者 (づ｡◕‿‿◕｡)づ', desc: '你内心充满热情和理想主义，忠于自己的价值观。你拥有丰富的想象力和深刻的同理心。', emoji: '🦋' },
+                    'ENFJ': { nickname: '主人公 (◕‿◕✿)', desc: '你富有魅力且关怀他人，善于激励和引导团队。你致力于帮助他人成长，创造积极的变化。', emoji: '🔥' },
+                    'ENFP': { nickname: '竞选者 ✨(≧◡≦)✨', desc: '你热情洋溢、充满创造力，拥有极强的社交能力。你热爱探索人生的各种可能性。', emoji: '🌈' },
+                    'ISTJ': { nickname: '物流师 (•̀ᴗ•́)و', desc: '你务实可靠、注重细节，做事有条不紊。你重视传统和秩序，是值得信赖的中坚力量。', emoji: '⚙️' },
+                    'ISFJ': { nickname: '守卫者 (｡•́︿•̀｡)♡', desc: '你温柔细心、忠诚可靠，默默守护着身边重要的人。你以实际行动传递温暖与关怀。', emoji: '🛡️' },
+                    'ESTJ': { nickname: '总经理 (≖‿≖)✧', desc: '你高效务实、组织能力强，善于管理和执行。你坚持原则，带领团队稳步前进。', emoji: '📊' },
+                    'ESFJ': { nickname: '执政官 (◠‿◠✿)', desc: '你热情周到、善于照顾他人，是社交圈中的温暖核心。你重视和谐与归属感。', emoji: '🤗' },
+                    'ISTP': { nickname: '鉴赏家 (•̀ω•́)✧', desc: '你冷静实际、善于动手解决问题。你享受探索事物运作原理，在危机中保持沉着。', emoji: '🔧' },
+                    'ISFP': { nickname: '探险家 (◕ᴗ◕♡)', desc: '你拥有敏锐的审美和温柔的心灵，享受生活中的美好瞬间。你低调而真实地活着。', emoji: '🎨' },
+                    'ESTP': { nickname: '企业家 (≧∇≦)ﾉ', desc: '你精力充沛、行动力强，喜欢冒险和即时反馈。你善于随机应变，享受活在当下。', emoji: '🏄' },
+                    'ESFP': { nickname: '表演者 ✧٩(ˊωˋ*)و✧', desc: '你是天生的开心果，充满感染力和活力。你热爱社交和新鲜体验，把快乐传递给每个人。', emoji: '🎉' },
+                };
+
+                const typeInfo = typeDescriptions[mbtiType] || {
+                    nickname: '独特的你 ✨',
+                    desc: '你拥有独一无二的性格组合，每个维度都展现出你特有的魅力。继续探索自己吧！',
+                    emoji: '💎'
+                };
+
+                document.getElementById('resultEmoji').textContent = typeInfo.emoji;
+                document.getElementById('resultType').textContent = mbtiType;
+                document.getElementById('resultNickname').textContent = '(｡♥‿♥｡) ' + typeInfo.nickname;
+                document.getElementById('resultDesc').textContent = typeInfo.desc;
+
+                // 详细维度得分
+                const detailsHTML = `
+                    <span class="result-detail-tag">${typeE_I === 'E' ? '🌍 外向' : '🏠 内向'} (E:${ei_E} I:${ei_I})</span>
+                    <span class="result-detail-tag">${typeS_N === 'S' ? '🔍 感觉' : '🌌 直觉'} (S:${sn_S} N:${sn_N})</span>
+                    <span class="result-detail-tag">${typeT_F === 'T' ? '🧠 思考' : '💗 情感'} (T:${tf_T} F:${tf_F})</span>
+                    <span class="result-detail-tag">${typeJ_P === 'J' ? '📋 判断' : '🍃 感知'} (J:${jp_J} P:${jp_P})</span>
+                `;
+                document.getElementById('resultDetails').innerHTML = detailsHTML;
+            }
+
+            // ==================== 初始化 ====================
+            function init() {
+                renderAllQuestions();
+                updateProgress();
+                // 初始显示标题界面
+                titleScreen.classList.remove('hidden');
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.add('hidden');
+            }
+
+            // 页面加载完成后初始化
+            init();
+
+            console.log('🌸 MBTI 性格测试已就绪！共加载 ' + TOTAL_QUESTIONS + ' 道题目 ✨');
+            console.log('(◕‿◕✿) 点击标题或按钮开始测试吧~');
+            console.log('💖 灰粉色系可爱风格 · 果冻动画 · 折叠问卷设计');
+        })();
+    </script>
+</body>
+</html>
